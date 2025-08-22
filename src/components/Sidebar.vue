@@ -32,6 +32,15 @@
             Projects
           </a>
         </li>
+        <!-- Existing KanbanBoard Tab with a new icon -->
+        <li class="nav-item mb-2">
+          <a href="#" class="nav-link d-flex align-items-center"
+            :class="{ 'active': activeItem === 'Tasks' }"
+            @click.prevent="setActive('Tasks')">
+            <i class="bi bi-check2-square me-2"></i>
+            Tasks
+          </a>
+        </li>
         <li class="nav-item mb-2">
           <a href="#" class="nav-link d-flex align-items-center"
             :class="{ 'active': activeItem === 'calendar' }"
@@ -74,10 +83,8 @@
         </li>
       </ul>
 
-      <!-- Team Management Section -->
       <div class="mt-4">
         <p class="text-muted small mb-3 text-uppercase fw-semibold">Team Management</p>
-
         <ul class="nav nav-pills flex-column">
           <li class="nav-item mb-2">
             <a href="#" class="nav-link d-flex align-items-center"
@@ -122,10 +129,8 @@
         </ul>
       </div>
 
-      <!-- List Section -->
       <div class="mt-4">
         <p class="text-muted small mb-3 text-uppercase fw-semibold">List</p>
-
         <ul class="nav nav-pills flex-column">
           <li class="nav-item mb-2">
             <a href="#" class="nav-link d-flex align-items-center"
@@ -155,7 +160,6 @@
       </div>
     </nav>
 
-    <!-- Announcements -->
     <div class="mt-auto announcements-wrapper">
       <div class="card border-0 announcement-card">
         <div class="card-body text-white p-3">
@@ -176,21 +180,23 @@
 <script>
 export default {
   name: 'TurHRSidebar',
-  data() {
-    return {
-      activeItem: 'dashboard'
+  props: {
+    activeItem: {
+      type: String,
+      default: 'dashboard'
     }
   },
+  emits: ['item-changed'],
   methods: {
     setActive(item) {
-      this.activeItem = item;
+      this.$emit('item-changed', item);
     }
   }
 }
 </script>
 
 <style scoped>
-/* Import Bootstrap Icons */
+/* Import Bootstrap Icons and Bootstrap CSS */
 @import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css');
 @import url('https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css');
 
@@ -207,13 +213,13 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #e6f2ff; /* New color */
+  background-color: #bf9aac;
 }
 
 .nav-link {
   border-radius: 8px;
   padding: 12px 16px;
-  color: #6c757d;
+  color: #727476;
   font-weight: 500;
   transition: all 0.2s ease;
   text-decoration: none;
@@ -221,16 +227,16 @@ export default {
 
 .nav-link:hover {
   background-color: #f8f9fa;
-  color: #495057;
+  color: #b8c5d1;
 }
 
 .nav-link.active {
-  background-color: #e6f2ff; /* Light shade of new color */
-  color: #e6f2ff !important; /* New color */
+  background-color: #e3f2fd;
+  color: #737980 !important;
 }
 
 .nav-link.active .bi {
-  color: #e6f2ff !important; /* New color */
+  color: #a6b5c4 !important;
 }
 
 .text-uppercase {
@@ -242,12 +248,12 @@ export default {
 }
 
 .announcement-card {
-  background-color: #66b2ff; /* New color */
+  background-color: #c2c1cf;
   border-radius: 12px;
 }
 
 .announcement-link {
-  color: white;
+  color: rgb(150, 145, 175);
   text-decoration: underline;
   font-weight: 500;
   font-size: 0.875rem;

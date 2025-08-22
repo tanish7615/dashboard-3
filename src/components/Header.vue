@@ -4,47 +4,46 @@
       <div>
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb mb-0">
-            <li class="breadcrumb-item active">Dashboard</li>
+            <li class="breadcrumb-item active fw-medium">Dashboard</li>
           </ol>
         </nav>
       </div>
 
       <div class="d-flex align-items-center gap-3">
         <!-- Search -->
-        <div class="position-relative">
+        <div class="position-relative d-none d-md-block">
           <input 
             type="text" 
-            class="form-control" 
+            class="form-control rounded-pill search-input" 
             placeholder="Quick Search..." 
-            style="padding-left: 35px; width: 250px;"
           >
-          <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-2 text-muted"></i>
+          <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
         </div>
 
-        <!-- Notifications -->
-        <button class="btn btn-outline-light text-muted border-0">
-          <i class="bi bi-envelope fs-5"></i>
-        </button>
-
-        <!-- Export -->
-        <button class="btn btn-outline-light text-muted border-0">
-          <i class="bi bi-box-arrow-up-right fs-5"></i>
-        </button>
-
-        <!-- User avatars -->
-        <div class="d-flex">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='%23ff6b6b'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E" 
-               class="rounded-circle me-1" width="32" height="32" alt="User 1">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='%234ecdc4'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E" 
-               class="rounded-circle me-1" width="32" height="32" alt="User 2">
-          <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white small me-2" 
-               style="width: 32px; height: 32px;">+10</div>
+        <!-- Notifications & Export -->
+        <div class="d-flex gap-2">
+            <button class="btn btn-outline-light text-muted border-0">
+                <i class="bi bi-envelope fs-5"></i>
+            </button>
+            <button class="btn btn-outline-light text-muted border-0">
+                <i class="bi bi-box-arrow-up-right fs-5"></i>
+            </button>
         </div>
 
-        <!-- Invite button -->
-        <button class="btn btn-outline-primary">
-          <i class="bi bi-person-plus me-1"></i>
-          Invite
+        <!-- User Avatars with real-looking faces -->
+        <div class="d-flex avatar-group align-items-center">
+            <!-- These URLs provide random, realistic-looking user portraits -->
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="user-avatar" alt="User 1">
+            <img src="https://randomuser.me/api/portraits/women/45.jpg" class="user-avatar" alt="User 2">
+            <img src="https://randomuser.me/api/portraits/men/12.jpg" class="user-avatar" alt="User 3">
+            <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white small ms-2" 
+                 style="width: 32px; height: 32px; background-color: #4a5568 !important; font-weight: 500;">+10</div>
+        </div>
+        
+        <!-- Invite button with person-plus-fill icon -->
+        <button class="btn btn-primary invite-btn d-flex align-items-center gap-2">
+          <i class="bi bi-person-plus-fill me-1"></i>
+          <span>Invite</span>
         </button>
       </div>
     </div>
@@ -53,12 +52,40 @@
 
 <script>
 export default {
-  name: 'Header'
-}
+  name: 'Header',
+};
 </script>
 
 <style scoped>
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 header {
+  font-family: 'Inter', sans-serif;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.avatar-group .user-avatar:not(:first-child) {
+    margin-left: -10px;
+}
+
+.invite-btn {
+    background-color: #6d28d9;
+    color: white;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    font-weight: 500;
+}
+
+.search-input {
+  padding-left: 35px;
 }
 </style>
